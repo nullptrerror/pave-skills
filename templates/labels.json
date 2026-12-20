@@ -1,0 +1,11 @@
+[
+  { "name": "ready-for-agent", "color": "0e8a16", "description": "Scoped with a checkable done-when and ready for an agent to claim" },
+  { "name": "in-progress", "color": "fbca04", "description": "Claimed by an active worktree" },
+  { "name": "blocked", "color": "d93f0b", "description": "Blocked on a hold-list decision or external dependency" },
+  { "name": "needs-human", "color": "b60205", "description": "Requires user input or hold-list approval" },
+  { "name": "area:engine", "color": "1d76db", "description": "Core Rust PDF/UA and WCAG checker engine" },
+  { "name": "area:wasm", "color": "5319e7", "description": "WebAssembly bindings and npm package" },
+  { "name": "area:viewer", "color": "006b75", "description": "Browser report viewer" },
+  { "name": "area:skills", "color": "c5def5", "description": "Shared rules, skills, scripts, or adapters" },
+  { "name": "area:docs", "color": "0075ca", "description": "Documentation and tracker templates" }
+]

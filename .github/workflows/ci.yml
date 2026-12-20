@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Core, boundary, neutrality, and script tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Boundary scan (tree and PR commits)
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          BOUNDARY_PATTERNS: ${{ secrets.BOUNDARY_PATTERNS }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          node tools/pave/boundary-scan.mjs --tree .
+          if [ -n "$BASE_SHA" ] && [ -n "$HEAD_SHA" ]; then
+            node tools/pave/boundary-scan.mjs --commits "${BASE_SHA}..${HEAD_SHA}"
+          fi
+
+      - name: Neutral check
+        run: node tools/pave/neutral-check.mjs --repo . --check-sync
+
+      - name: Sync rules drift check
+        run: node scripts/pave-ws.mjs sync-rules --check --repo .
+
+      - name: Skills index and frontmatter lint
+        run: node scripts/pave-ws.mjs skills-index --check --repo .
+
+      - name: Adapters drift check
+        run: node scripts/pave-ws.mjs adapt all --check --repo .
+
+      - name: Script self-tests
+        run: node scripts/test/run-tests.mjs

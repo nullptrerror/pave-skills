@@ -1,0 +1,8 @@
+{
+  "name": "pave",
+  "description": "Shared PAVE core skills for worktrees, landing, boundary checks, orchestration, and setup.",
+  "license": "MIT",
+  "author": {
+    "name": "nullptrerror"
+  }
+}

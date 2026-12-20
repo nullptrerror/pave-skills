@@ -1,0 +1,15 @@
+{
+  "agentMode": "accept-edits",
+  "enableTerminalSandbox": false,
+  "allowNonWorkspaceAccess": true,
+  "permissions": {
+    "allow": [
+      "command(regex:(?s)git( .*)?)",
+      "command(regex:(?s)gh( .*)?)",
+      "command(regex:(?s)node( .*)?)",
+      "command(regex:(?s)pave-ws( .*)?)",
+      "command(regex:(?s)npm( .*)?)",
+      "command(regex:(?s)cargo( .*)?)"
+    ]
+  }
+}

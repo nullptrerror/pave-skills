@@ -1,0 +1,31 @@
+{
+  "repos": [
+    {
+      "id": "core",
+      "name": "pave-core",
+      "github": "nullptrerror/pave-core",
+      "folder": "core",
+      "side": "clean",
+      "description": "Rust/WebAssembly PDF/UA and WCAG accessibility engine",
+      "dependsOn": []
+    },
+    {
+      "id": "lens",
+      "name": "pave-lens",
+      "github": "nullptrerror/pave-lens",
+      "folder": "lens",
+      "side": "clean",
+      "description": "Browser viewer for PAVE accessibility reports",
+      "dependsOn": ["core"]
+    },
+    {
+      "id": "skills",
+      "name": "pave-skills",
+      "github": "nullptrerror/pave-skills",
+      "folder": "skills",
+      "side": "clean",
+      "description": "Shared agent rules, skills, workspace scripts, and adapters",
+      "dependsOn": []
+    }
+  ]
+}

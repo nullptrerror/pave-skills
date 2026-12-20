@@ -1,0 +1,14 @@
+{
+  "name": "pave-skills",
+  "owner": {
+    "name": "nullptrerror"
+  },
+  "description": "PAVE shared agent skills marketplace",
+  "plugins": [
+    {
+      "name": "pave",
+      "source": "./adapters/claude/plugin",
+      "description": "Shared PAVE core skills for worktrees, landing, boundary checks, orchestration, and setup."
+    }
+  ]
+}

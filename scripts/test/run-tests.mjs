@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { claimComment } from '../wt-new.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -329,6 +330,13 @@ test('adapters generate for all tools, map invocation keys, and pass --check', (
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+// 9. the issue comment, which can be public, does not name the account or the computer
+test('wt-new leaves the account and computer name out of the issue comment', () => {
+  const local = `${os.userInfo().username}@${os.hostname()}`;
+  assert.equal(claimComment(local, 'fix/42-demo'), 'Claimed on branch `fix/42-demo`.');
+  assert.equal(claimComment('agent-a', 'fix/42-demo'), 'Claimed by `agent-a` on branch `fix/42-demo`.');
 });
 
 if (!process.exitCode) {

@@ -26,17 +26,28 @@ function usage() {
   <slug>             Kebab-case slug (<= 30 characters)
   [type]             Conventional Commits type (default: feat)
   --handoff          Transfer an existing claim to the current claimant
-  --claimant <id>    Claimant identifier (default: PAVE_CLAIMANT or user@host)
+  --claimant <id>    Claimant identifier (default: PAVE_CLAIMANT or user@host).
+                     The issue comment names it, unless it is user@host
   --pave-home <dir>  Override PAVE_HOME
   --no-gh            Skip GitHub issue lookup, labeling, and commenting
   --no-fetch         Skip git fetch origin (use local origin/main or main)`);
+}
+
+function localIdentity() {
+  return `${os.userInfo().username}@${os.hostname()}`;
 }
 
 function defaultClaimant() {
   if (process.env.PAVE_CLAIMANT && process.env.PAVE_CLAIMANT.trim()) {
     return process.env.PAVE_CLAIMANT.trim();
   }
-  return `${os.userInfo().username}@${os.hostname()}`;
+  return localIdentity();
+}
+
+// Issue comments can be public: the account and computer name stay in the local lock file.
+export function claimComment(claimant, branch) {
+  const by = claimant === localIdentity() ? '' : ` by \`${claimant}\``;
+  return `Claimed${by} on branch \`${branch}\`.`;
 }
 
 function renderTaskMd(state) {
@@ -363,7 +374,7 @@ export async function main(argv = process.argv.slice(2)) {
   // Stage 6: issue_notified
   if (!state.stages.issue_notified) {
     if (hasIssue && !noGh) {
-      const comment = `Claimed by \`${claimant}\` on branch \`${branch}\`.`;
+      const comment = claimComment(claimant, branch);
       const skillsRoot = skillsRepoRoot();
       const safeToPost = repo.side !== 'clean' || boundaryCheckText(comment, skillsRoot);
       if (safeToPost) {

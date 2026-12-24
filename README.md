@@ -1,6 +1,20 @@
 # pave-skills
 
-Shared core rules, Agent Skills, workspace scripts (`pave-ws`), templates, and per-tool adapters for PAVE.
+[![Checks of the main branch](https://github.com/nullptrerror/pave-skills/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nullptrerror/pave-skills/actions/workflows/ci.yml)
+[![Newest release](https://img.shields.io/github/v/release/nullptrerror/pave-skills?label=release)](https://github.com/nullptrerror/pave-skills/releases/latest)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
+Shared core rules, Agent Skills, workspace scripts (`pave-ws`), templates, and per-tool adapters for the development of PAVE.
+
+**You do not need this repository to use PAVE.** To check a PDF, open [pave.nxf.ai](https://pave.nxf.ai), or see [pave-core](https://github.com/nullptrerror/pave-core#get-it) for the command line, npm and Rust.
+
+| Repository | |
+| --- | --- |
+| [pave-core](https://github.com/nullptrerror/pave-core) | The checks, the command line program, and the npm and Rust packages |
+| [pave-lens](https://github.com/nullptrerror/pave-lens) | The website [pave.nxf.ai](https://pave.nxf.ai) |
+| pave-skills | How people and agents work on the other two |
+
+[CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## Clean-side skills
 

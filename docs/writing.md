@@ -11,6 +11,7 @@ Apply these rules to every `AGENTS.md`, shared rule, skill, template, and tracke
 - **State the behaviour you want.** Write direct, imperative rules and commands (`pave-ws ...`, `git ...`, `gh ...`) instead of warnings about what not to think.
 - **Leave out what the environment already says.** Omit directory trees that `ls` shows, obvious git basics, and defaults every agent already follows.
 - **Stay tool-neutral in the core.** Never name an agent tool, vendor, or tool-specific syntax inside `rules/`, `skills/`, `workspace/`, `templates/`, any repo's `AGENTS.md`, or `agent-skills/`. Verify with `pave-ws neutral-check`.
+- **Give the reason for a priority as who it helps.** Name the problem, the people or documents it affects, and how that was measured. Rank work by whether it makes PAVE quicker, more correct, more consistent across systems, or easier to maintain together, and leave the project's popularity out of plans, issues, PRs, and handoffs.
 - **Stay within size caps.** Keep every `AGENTS.md` under 20 KB (`20,480` bytes) and every `SKILL.md` concise (offload bulky tables to `references/`).
 
 - **Use UTF-8 without BOM and LF line endings.** Byte-order marks break JSON and YAML frontmatter parsers across platforms.
